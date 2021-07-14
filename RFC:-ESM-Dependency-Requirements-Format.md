@@ -1,6 +1,6 @@
 As ESM libraries embrace the usage of "bare" module specifiers the very logical problem arises - how do they specify and communicate the version and/or source requirements to the library users?
 
-For the libraries that are published to npm  the `package.json`'s `"dependencies"` field serves that purpose. But what should be used for the other sources: 
+For the libraries that are published to npm  the `package.json`'s `"dependecies"` field serves that purpose. But what should be used for the other sources: 
  - github.com (also handled in the `package.json` spec)
  - deno.land/x/ 
  - framer.com/m/
@@ -9,6 +9,7 @@ For the libraries that are published to npm  the `package.json`'s `"dependencies
 ### Two Types of Specifies
 - rigid, can't be deduplicated, should probably just be URLs
 - flexible, can be deduplicated
+	- how can tooling access the requirements data? In a http header? a "conventional" endpoint derivable from the module URL? something else?
 	- how can tooling access information about available versions from the source? We need some protocol or convention for that. 
 	- can the specifier be a URL itself so deduplication is an progressive enhancement?
 
